@@ -1,6 +1,7 @@
 import 'package:doc/core/widgets/app_button.dart';
 import 'package:doc/features/auth/signup/widgets/signup_header.dart';
 import 'package:doc/features/auth/signup/widgets/signup_text_fields_section.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -49,7 +50,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   onPressed: () {
                     if (formKey.currentState!.validate()) {}
                   },
-                  title: 'Create Account',
+                  title: "CreateAccountBtn".tr(),
                 ),
               ],
             ),

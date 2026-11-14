@@ -1,4 +1,5 @@
 import 'package:doc/core/styels/styels_manager.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class SignupHeader extends StatelessWidget {
@@ -10,14 +11,11 @@ class SignupHeader extends StatelessWidget {
       children: [
         Align(
           alignment: AlignmentGeometry.topLeft,
-          child: Text('Create Account', style: StyelsManager.blue30Bold),
+          child: Text('CreateAccountBtn'.tr(), style: StyelsManager.blue30Bold),
         ),
 
         SizedBox(height: 15),
-        Text(
-          "Sign up now and start exploring all that our app has to offer. We're excited to welcome you to our community!",
-          style: StyelsManager.grey17W400,
-        ),
+        Text("SignUpDesc".tr(), style: StyelsManager.grey17W400),
       ],
     );
   }
