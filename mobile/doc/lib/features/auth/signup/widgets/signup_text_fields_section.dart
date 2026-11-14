@@ -1,5 +1,6 @@
 import 'package:doc/core/validators/auth_validators.dart';
 import 'package:doc/features/auth/widgets/custom_text_form_field.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class TextFieldsSection extends StatelessWidget {
@@ -24,31 +25,31 @@ class TextFieldsSection extends StatelessWidget {
       children: [
         CustomTexField(
           controller: emailController,
-          label: 'Email',
+          label: "EmailAddress".tr(),
           validator: AppValidators.validateEmail,
         ),
         SizedBox(height: 16),
         CustomTexField(
           controller: nameController,
-          label: 'Name',
+          label: "UserName".tr(),
           validator: AppValidators.validateName,
         ),
         SizedBox(height: 16),
         CustomTexField(
           controller: phoneController,
-          label: 'Phone',
+          label: 'Phone'.tr(),
           validator: AppValidators.validatePhone,
         ),
         SizedBox(height: 16),
         CustomTexField(
           controller: passwordController,
-          label: 'Password',
+          label: 'Password'.tr(),
           validator: AppValidators.validatePassword,
         ),
         SizedBox(height: 16),
         CustomTexField(
           controller: passwordConfirmController,
-          label: 'Confirm Password',
+          label: 'ConfirmPassword'.tr(),
           validator: (value) => AppValidators.validateConfirmPassword(
             passwordConfirmController.text,
             passwordController.text,

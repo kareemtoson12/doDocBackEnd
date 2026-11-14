@@ -4,5 +4,7 @@
   "Password": "Password",
   "ConfirmPassword": "Confirm Password",
   "CreateAccountBtn": "Create Account",
-  "SignIn": "Sign In"
+  "SignIn": "Sign In",
+  "UserName": "Name",
+  "Phone": "Phone"
 }

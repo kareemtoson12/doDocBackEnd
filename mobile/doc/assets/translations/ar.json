@@ -4,5 +4,7 @@
   "Password": "كلمة المرور",
   "ConfirmPassword": "تأكيد كلمة المرور",
   "CreateAccountBtn": "إنشاء حساب",
-  "SignIn": "تسجيل الدخول"
+  "SignIn": "تسجيل الدخول",
+  "UserName": "الاسم",
+  "Phone": "رقم الهاتف"
 }
