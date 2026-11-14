@@ -1,6 +1,6 @@
 //on generate function
 import 'package:doc/core/navigation/routes_names.dart';
-import 'package:doc/features/auth/signup_screen.dart';
+import 'package:doc/features/auth/signup/signup_screen.dart';
 import 'package:doc/features/splash/splash_screen.dart';
 import 'package:flutter/material.dart';
 
