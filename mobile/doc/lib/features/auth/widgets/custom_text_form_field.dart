@@ -1,4 +1,4 @@
-import 'package:doc/core/styels/styels_manager.dart';
+import 'package:doc/core/utils/styels/styels_manager.dart';
 import 'package:flutter/material.dart';
 
 class CustomTexField extends StatelessWidget {

@@ -1,5 +1,5 @@
-import 'package:doc/core/navigation/routes_names.dart';
-import 'package:doc/core/widgets/app_button.dart';
+import 'package:doc/core/utils/navigation/routes_names.dart';
+import 'package:doc/core/utils/widgets/app_button.dart';
 import 'package:doc/features/auth/signup/cubit/signup_cubit.dart';
 import 'package:doc/features/auth/signup/cubit/states.dart';
 import 'package:doc/features/auth/signup/models/signuo_reques_model.dart';

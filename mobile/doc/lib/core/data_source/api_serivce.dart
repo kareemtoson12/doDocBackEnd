@@ -1,4 +1,6 @@
 import 'package:dio/dio.dart';
+import 'package:doc/features/auth/login/models/login_request_model.dart';
+import 'package:doc/features/auth/login/models/login_response_model.dart';
 import 'package:doc/features/auth/signup/models/signuo_reques_model.dart';
 import 'package:doc/features/auth/signup/models/signup_response_model.dart';
 import 'package:retrofit/retrofit.dart';
@@ -11,4 +13,6 @@ abstract class ApiSerivce {
 
   @POST("auth/register")
   Future<SignupResponseModel> signUp(@Body() SignUprRquestModel requestModel);
+  @POST("auth/login")
+  Future<LoginResponseModel> login(@Body() LoginRequestModel requestModel);
 }

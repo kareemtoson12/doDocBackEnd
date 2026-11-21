@@ -39,6 +39,7 @@ dependencies:
   retrofit: ^4.10.0
   retrofit_generator: ^10.3.3
   flutter_bloc: ^9.1.1
+  flutter_secure_storage: ^11.2.0
 
 dev_dependencies:
   flutter_test:

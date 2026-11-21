@@ -1,4 +1,4 @@
-import 'package:doc/core/navigation/routes_names.dart';
+import 'package:doc/core/utils/navigation/routes_names.dart';
 import 'package:flutter/material.dart';
 
 class SplashScreen extends StatefulWidget {

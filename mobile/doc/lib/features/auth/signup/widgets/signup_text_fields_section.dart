@@ -1,4 +1,4 @@
-import 'package:doc/core/validators/auth_validators.dart';
+import 'package:doc/core/utils/validators/auth_validators.dart';
 import 'package:doc/features/auth/widgets/custom_text_form_field.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
