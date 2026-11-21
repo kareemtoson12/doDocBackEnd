@@ -1,8 +1,13 @@
+import 'package:doc/core/navigation/routes_names.dart';
 import 'package:doc/core/widgets/app_button.dart';
+import 'package:doc/features/auth/signup/cubit/signup_cubit.dart';
+import 'package:doc/features/auth/signup/cubit/states.dart';
+import 'package:doc/features/auth/signup/models/signuo_reques_model.dart';
 import 'package:doc/features/auth/signup/widgets/signup_header.dart';
 import 'package:doc/features/auth/signup/widgets/signup_text_fields_section.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -46,11 +51,54 @@ class _SignupScreenState extends State<SignupScreen> {
                   passwordConfirmController: passwordConfirmController,
                 ),
                 SizedBox(height: 80),
-                AppButton(
-                  onPressed: () {
-                    if (formKey.currentState!.validate()) {}
+                BlocListener<SignupCubit, SignUpState>(
+                  listener: (context, state) {
+                    if (state is SignUpSucess) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text("SignUpSuccess".tr()),
+                          backgroundColor: Colors.green,
+                        ),
+                      );
+                      Navigator.pushReplacementNamed(
+                        context,
+                        RoutesNames.login,
+                      );
+                    }
+                    if (state is SignUpError) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(state.errorMessage),
+                          backgroundColor: Colors.red,
+                        ),
+                      );
+                    }
+                    if (state is SignUpLoading) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Center(child: CircularProgressIndicator()),
+                        ),
+                      );
+                    }
                   },
-                  title: "CreateAccountBtn".tr(),
+
+                  child: AppButton(
+                    onPressed: () {
+                      if (formKey.currentState!.validate()) {
+                        context.read<SignupCubit>().signUp(
+                          SignUprRquestModel(
+                            email: emailController.text,
+                            name: nameController.text,
+                            password: passwordController.text,
+                            passwordConfirmation:
+                                passwordConfirmController.text,
+                            phone: phoneController.text,
+                          ),
+                        );
+                      }
+                    },
+                    title: "CreateAccountBtn".tr(),
+                  ),
                 ),
               ],
             ),

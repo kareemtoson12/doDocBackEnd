@@ -1,8 +1,11 @@
 //on generate function
 import 'package:doc/core/navigation/routes_names.dart';
+import 'package:doc/features/auth/login/login_screen.dart';
+import 'package:doc/features/auth/signup/cubit/signup_cubit.dart';
 import 'package:doc/features/auth/signup/signup_screen.dart';
 import 'package:doc/features/splash/splash_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 Route<dynamic> generateRoute(RouteSettings routeSettings) {
   if (routeSettings.name == RoutesNames.splash) {
@@ -10,7 +13,16 @@ Route<dynamic> generateRoute(RouteSettings routeSettings) {
   }
 
   if (routeSettings.name == RoutesNames.signUp) {
-    return MaterialPageRoute(builder: (context) => const SignupScreen());
+    return MaterialPageRoute(
+      builder: (context) => BlocProvider(
+        create: (context) => SignupCubit(),
+        child: const SignupScreen(),
+      ),
+    );
+  }
+
+  if (routeSettings.name == RoutesNames.login) {
+    return MaterialPageRoute(builder: (context) => const LoginScreen());
   } else {
     return MaterialPageRoute(builder: (context) => Scaffold());
   }

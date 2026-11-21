@@ -6,5 +6,6 @@
   "CreateAccountBtn": "إنشاء حساب",
   "SignIn": "تسجيل الدخول",
   "UserName": "الاسم",
-  "Phone": "رقم الهاتف"
+  "Phone": "رقم الهاتف",
+  "SignUpSuccess": "تم تسجيل الحساب بنجاح"
 }

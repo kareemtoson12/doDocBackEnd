@@ -6,5 +6,6 @@
   "CreateAccountBtn": "Create Account",
   "SignIn": "Sign In",
   "UserName": "Name",
-  "Phone": "Phone"
+  "Phone": "Phone",
+  "SignUpSuccess": "Account created successfully"
 }
