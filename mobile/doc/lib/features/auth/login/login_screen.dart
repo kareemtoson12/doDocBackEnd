@@ -48,7 +48,11 @@ class _LoginScreenState extends State<LoginScreen> {
                 BlocListener<LoginCubit, LoginState>(
                   listener: (context, state) {
                     if (state is LoginSuccess) {
-                      Navigator.pushNamed(context, RoutesNames.home);
+                      Navigator.pushNamed(
+                        context,
+                        RoutesNames.home,
+                        arguments: state.loginResponseModel.data.user.name,
+                      );
                     } else if (state is LoginError) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(

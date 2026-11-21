@@ -27,7 +27,7 @@ class MyApp extends StatelessWidget {
       localizationsDelegates: context.localizationDelegates,
       supportedLocales: context.supportedLocales,
       locale: context.locale,
-      initialRoute: RoutesNames.login,
+      initialRoute: RoutesNames.splash,
       onGenerateRoute: generateRoute,
     );
   }

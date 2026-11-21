@@ -3,6 +3,7 @@ import 'package:doc/features/auth/login/models/login_request_model.dart';
 import 'package:doc/features/auth/login/models/login_response_model.dart';
 import 'package:doc/features/auth/signup/models/signuo_reques_model.dart';
 import 'package:doc/features/auth/signup/models/signup_response_model.dart';
+import 'package:doc/features/home/models/doctor_specialty_response_model.dart';
 import 'package:retrofit/retrofit.dart';
 
 part 'api_serivce.g.dart';
@@ -15,4 +16,6 @@ abstract class ApiSerivce {
   Future<SignupResponseModel> signUp(@Body() SignUprRquestModel requestModel);
   @POST("auth/login")
   Future<LoginResponseModel> login(@Body() LoginRequestModel requestModel);
+  @GET("specializations")
+  Future<List<DoctorSpecialtyResponseModel>> getSpecializations();
 }
