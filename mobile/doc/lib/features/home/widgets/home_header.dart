@@ -8,25 +8,28 @@ class HomeHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('${'Hi'.tr()} $name', style: StyelsManager.bold25Black),
-            Text('HowAreYouToday'.tr(), style: StyelsManager.grey17W400),
-          ],
-        ),
-        Container(
-          padding: EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: Colors.grey.shade300,
-            borderRadius: BorderRadius.circular(50),
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('${'Hi'.tr()} $name', style: StyelsManager.bold25Black),
+              Text('HowAreYouToday'.tr(), style: StyelsManager.grey17W400),
+            ],
           ),
-          child: Icon(Icons.notifications_none, size: 30),
-        ),
-      ],
+          Container(
+            padding: EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: Colors.grey.shade300,
+              borderRadius: BorderRadius.circular(50),
+            ),
+            child: Icon(Icons.notifications_none, size: 30),
+          ),
+        ],
+      ),
     );
   }
 }

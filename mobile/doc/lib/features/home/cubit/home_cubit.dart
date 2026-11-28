@@ -18,4 +18,19 @@ class HomeCubit extends Cubit<HomeState> {
       emit(HomeErrorState(errormessage: e.toString()));
     }
   }
+
+  //get recommended doctors
+  Future<void> getRecommendedDoctors() async {
+    emit(HomeLoadingState());
+    try {
+      final result = await _apiService.getRecommendedDoctors();
+      emit(
+        HomeSucessRecommendedDoctorState(
+          doctorModel: result.data.recommendedDoctors,
+        ),
+      );
+    } catch (e) {
+      emit(HomeErrorState(errormessage: e.toString()));
+    }
+  }
 }

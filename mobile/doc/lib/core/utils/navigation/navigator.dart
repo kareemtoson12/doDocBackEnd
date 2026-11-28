@@ -35,7 +35,9 @@ Route<dynamic> generateRoute(RouteSettings routeSettings) {
   if (routeSettings.name == RoutesNames.home) {
     return MaterialPageRoute(
       builder: (context) => BlocProvider(
-        create: (context) => HomeCubit()..getSpeciality(),
+        create: (context) => HomeCubit()
+          ..getSpeciality()
+          ..getRecommendedDoctors(),
         child: const HomeScreen(),
       ),
       settings: routeSettings,
