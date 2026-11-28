@@ -14,7 +14,7 @@ class HomeHeader extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Hi'.tr() + name, style: StyelsManager.bold25Black),
+            Text('${'Hi'.tr()} $name', style: StyelsManager.bold25Black),
             Text('HowAreYouToday'.tr(), style: StyelsManager.grey17W400),
           ],
         ),

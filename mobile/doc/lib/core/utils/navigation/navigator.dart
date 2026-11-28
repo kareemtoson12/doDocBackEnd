@@ -32,7 +32,10 @@ Route<dynamic> generateRoute(RouteSettings routeSettings) {
     );
   }
   if (routeSettings.name == RoutesNames.home) {
-    return MaterialPageRoute(builder: (context) => const HomeScreen());
+    return MaterialPageRoute(
+      builder: (context) => const HomeScreen(),
+      settings: routeSettings,
+    );
   } else {
     return MaterialPageRoute(builder: (context) => const Scaffold());
   }
