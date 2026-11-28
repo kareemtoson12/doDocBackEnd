@@ -1,5 +1,7 @@
 //on generate function
 import 'package:doc/core/utils/navigation/routes_names.dart';
+import 'package:doc/features/allspecializations/all_specializations_screen.dart';
+import 'package:doc/features/allspecializations/cubit/cubit.dart';
 import 'package:doc/features/auth/login/cubit/login_cubit.dart';
 import 'package:doc/features/auth/login/login_screen.dart';
 import 'package:doc/features/auth/signup/cubit/signup_cubit.dart';
@@ -41,6 +43,14 @@ Route<dynamic> generateRoute(RouteSettings routeSettings) {
         child: const HomeScreen(),
       ),
       settings: routeSettings,
+    );
+  }
+  if (routeSettings.name == RoutesNames.allSpecializations) {
+    return MaterialPageRoute(
+      builder: (context) => BlocProvider(
+        create: (context) => AllSpecializationsCubit()..getSpeciality(),
+        child: AllSpecializationsScreen(),
+      ),
     );
   } else {
     return MaterialPageRoute(builder: (context) => const Scaffold());
