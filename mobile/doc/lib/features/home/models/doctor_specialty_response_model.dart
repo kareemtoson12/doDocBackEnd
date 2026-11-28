@@ -33,3 +33,45 @@ class DoctorSpecialtyResponseModel {
         updatedAt: json['updated_at'] ?? '',
       );
 }
+
+class DoctorSpecialtyResponse {
+  final String status;
+  final Data data;
+  final Meta meta;
+
+  DoctorSpecialtyResponse({
+    required this.status,
+    required this.data,
+    required this.meta,
+  });
+  //fromJson
+  factory DoctorSpecialtyResponse.fromJson(Map<String, dynamic> json) =>
+      DoctorSpecialtyResponse(
+        status: json['status'] ?? '',
+        data: Data.fromJson(json['data'] ?? {}),
+        meta: Meta.fromJson(json['meta'] ?? {}),
+      );
+}
+
+class Data {
+  final List<DoctorSpecialtyResponseModel> specializations;
+
+  Data({required this.specializations});
+  //fromJson
+  factory Data.fromJson(Map<String, dynamic> json) => Data(
+    specializations:
+        (json['specializations'] as List<dynamic>?)
+            ?.map((e) => DoctorSpecialtyResponseModel.fromJson(e))
+            .toList() ??
+        [],
+  );
+}
+
+class Meta {
+  final int total;
+
+  Meta({required this.total});
+  //fromJson
+  factory Meta.fromJson(Map<String, dynamic> json) =>
+      Meta(total: json['total'] ?? 0);
+}

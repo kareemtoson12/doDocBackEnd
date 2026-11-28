@@ -4,6 +4,7 @@ import 'package:doc/features/auth/login/cubit/login_cubit.dart';
 import 'package:doc/features/auth/login/login_screen.dart';
 import 'package:doc/features/auth/signup/cubit/signup_cubit.dart';
 import 'package:doc/features/auth/signup/signup_screen.dart';
+import 'package:doc/features/home/cubit/home_cubit.dart';
 import 'package:doc/features/home/home_screen.dart';
 import 'package:doc/features/splash/splash_screen.dart';
 import 'package:flutter/material.dart';
@@ -33,7 +34,10 @@ Route<dynamic> generateRoute(RouteSettings routeSettings) {
   }
   if (routeSettings.name == RoutesNames.home) {
     return MaterialPageRoute(
-      builder: (context) => const HomeScreen(),
+      builder: (context) => BlocProvider(
+        create: (context) => HomeCubit()..getSpeciality(),
+        child: const HomeScreen(),
+      ),
       settings: routeSettings,
     );
   } else {

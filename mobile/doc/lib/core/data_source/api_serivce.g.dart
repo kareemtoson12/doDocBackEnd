@@ -79,12 +79,12 @@ class _ApiSerivce implements ApiSerivce {
   }
 
   @override
-  Future<List<DoctorSpecialtyResponseModel>> getSpecializations() async {
+  Future<DoctorSpecialtyResponse> getSpecializations() async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<List<DoctorSpecialtyResponseModel>>(
+    final _options = _setStreamType<DoctorSpecialtyResponse>(
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -94,16 +94,10 @@ class _ApiSerivce implements ApiSerivce {
           )
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
-    final _result = await _dio.fetch<List<dynamic>>(_options);
-    late List<DoctorSpecialtyResponseModel> _value;
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late DoctorSpecialtyResponse _value;
     try {
-      _value = _result.data!
-          .map(
-            (dynamic i) => DoctorSpecialtyResponseModel.fromJson(
-              i as Map<String, dynamic>,
-            ),
-          )
-          .toList();
+      _value = DoctorSpecialtyResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
       rethrow;

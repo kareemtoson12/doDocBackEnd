@@ -17,5 +17,5 @@ abstract class ApiSerivce {
   @POST("auth/login")
   Future<LoginResponseModel> login(@Body() LoginRequestModel requestModel);
   @GET("specializations")
-  Future<List<DoctorSpecialtyResponseModel>> getSpecializations();
+  Future<DoctorSpecialtyResponse> getSpecializations();
 }
